@@ -73,6 +73,9 @@ const Index = () => {
         </div>
       </div>
 
+      {/* Cover Lovable badge */}
+      <div className="fixed bottom-0 left-0 w-20 h-10 bg-background z-50" />
+
       {/* Payment Modal */}
       <PaymentModal
         plan={

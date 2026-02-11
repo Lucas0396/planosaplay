@@ -65,6 +65,7 @@ const PlanCard = ({ plan, onSelect, delay }: PlanCardProps) => {
   };
 
   const screenEmojis = Array(plan.screens).fill("📺").join("");
+  const boldClass = plan.variant !== "basic" ? "font-bold" : "";
 
   return (
     <div
@@ -78,11 +79,11 @@ const PlanCard = ({ plan, onSelect, delay }: PlanCardProps) => {
       <h3 className={`font-display text-xl font-black tracking-tight ${titleColor[plan.variant]} mt-2 text-center`}>
         {plan.name}
       </h3>
-      <p className={`text-sm mt-1 ${benefitColor[plan.variant]} text-center`}>{plan.duration}</p>
+      <p className={`text-sm mt-1 ${benefitColor[plan.variant]} ${boldClass} text-center`}>{plan.duration}</p>
 
       <div className="my-4 text-center">
         {plan.oldPrice && (
-          <p className={`text-sm line-through ${benefitColor[plan.variant]}`}>
+          <p className={`text-sm line-through ${benefitColor[plan.variant]} ${boldClass}`}>
             {plan.oldPrice}
           </p>
         )}
@@ -91,9 +92,8 @@ const PlanCard = ({ plan, onSelect, delay }: PlanCardProps) => {
         </p>
       </div>
 
-      <p className={`text-lg mb-4 text-center ${plan.variant !== "basic" ? "text-gray-900" : ""}`}>{screenEmojis} {plan.screens} Tela{plan.screens > 1 ? "s" : ""}</p>
-
-      <ul className={`space-y-2 text-sm mb-6 ${benefitColor[plan.variant]}`}>
+      <ul className={`space-y-2 text-sm mb-6 ${benefitColor[plan.variant]} ${boldClass}`}>
+        <li>✅ {screenEmojis} {plan.screens} Tela{plan.screens > 1 ? "s" : ""}</li>
         <li>✅ Canais ao vivo + Filmes + Séries</li>
         <li>✅ Qualidade Full HD & 4K</li>
         <li>✅ Suporte exclusivo 24/7</li>
