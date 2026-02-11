@@ -1,10 +1,17 @@
+import { CircleCheck } from "lucide-react";
+
+const CheckIcon = ({ variant }: { variant: string }) => {
+  const color = variant === "gold" ? "text-amber-600" : variant === "plus" ? "text-green-800" : "text-primary";
+  return <CircleCheck className={`w-4 h-4 flex-shrink-0 ${color}`} />;
+};
+
 interface PlanBadgeProps {
   text: string;
   variant: "plus" | "gold";
 }
 
 const PlanBadge = ({ text, variant }: PlanBadgeProps) => {
-  const textColor = variant === "gold" ? "text-plan-gold" : "text-primary-foreground";
+  const textColor = variant === "gold" ? "text-plan-gold" : "text-primary";
   return (
     <div className="absolute -top-0 left-0 right-0 flex justify-center">
       <div className={`bg-background border border-border rounded-b-xl px-5 py-1.5 font-display text-xs font-bold uppercase tracking-widest ${textColor}`}>
@@ -69,7 +76,7 @@ const PlanCard = ({ plan, onSelect, delay }: PlanCardProps) => {
 
   return (
     <div
-      className={`relative rounded-2xl border p-6 pt-8 transition-all duration-300 ${variantStyles[plan.variant]} animate-slide-up`}
+      className={`relative rounded-2xl border p-6 pt-8 transition-all duration-300 ${variantStyles[plan.variant]} animate-slide-up ${plan.variant === "gold" ? "animate-pulse-glow" : ""}`}
       style={{ animationDelay: `${delay}ms` }}
     >
       {plan.badge && (
@@ -92,12 +99,12 @@ const PlanCard = ({ plan, onSelect, delay }: PlanCardProps) => {
         </p>
       </div>
 
-      <ul className={`space-y-2 text-sm mb-6 ${benefitColor[plan.variant]} ${boldClass}`}>
-        <li>✅ {screenEmojis} {plan.screens} Tela{plan.screens > 1 ? "s" : ""}</li>
-        <li>✅ Canais ao vivo + Filmes + Séries</li>
-        <li>✅ Qualidade Full HD & 4K</li>
-        <li>✅ Suporte exclusivo 24/7</li>
-        <li>✅ Conteúdo adulto (Opcional)</li>
+      <ul className={`space-y-2.5 text-sm mb-6 ${benefitColor[plan.variant]} ${boldClass}`}>
+        <li className="flex items-center gap-2"><CheckIcon variant={plan.variant} /> {screenEmojis} {plan.screens} Tela{plan.screens > 1 ? "s" : ""}</li>
+        <li className="flex items-center gap-2"><CheckIcon variant={plan.variant} /> Canais ao vivo + Filmes + Séries</li>
+        <li className="flex items-center gap-2"><CheckIcon variant={plan.variant} /> Qualidade Full HD & 4K</li>
+        <li className="flex items-center gap-2"><CheckIcon variant={plan.variant} /> Suporte exclusivo 24/7</li>
+        <li className="flex items-center gap-2"><CheckIcon variant={plan.variant} /> Conteúdo adulto (Opcional)</li>
       </ul>
 
       <button

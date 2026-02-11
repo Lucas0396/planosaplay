@@ -31,7 +31,7 @@ const PLANS: Plan[] = [
   },
   {
     id: "gold",
-    name: "GOLD",
+    name: "FAMÍLIA",
     duration: "3 meses",
     price: "R$ 119,00",
     oldPrice: "R$ 141,00",
