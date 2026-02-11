@@ -73,8 +73,7 @@ const Index = () => {
         </div>
       </div>
 
-      {/* Cover Lovable badge */}
-      <div className="fixed bottom-0 right-0 z-[99999] text-2xl leading-none cursor-default select-none bg-background px-3 py-1.5" style={{ pointerEvents: 'auto' }}>🤖</div>
+
 
       {/* Payment Modal */}
       <PaymentModal
