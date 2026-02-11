@@ -1,0 +1,114 @@
+interface PlanBadgeProps {
+  text: string;
+  variant: "plus" | "gold";
+}
+
+const PlanBadge = ({ text, variant }: PlanBadgeProps) => {
+  const textColor = variant === "gold" ? "text-plan-gold" : "text-primary-foreground";
+  return (
+    <div className="absolute -top-0 left-0 right-0 flex justify-center">
+      <div className={`bg-background border border-border rounded-b-xl px-5 py-1.5 font-display text-xs font-bold uppercase tracking-widest ${textColor}`}>
+        {text}
+      </div>
+    </div>
+  );
+};
+
+export interface Plan {
+  id: string;
+  name: string;
+  duration: string;
+  price: string;
+  oldPrice?: string;
+  screens: number;
+  variant: "basic" | "plus" | "gold";
+  badge?: string;
+  pixCode: string;
+  qrCodeUrl: string;
+}
+
+interface PlanCardProps {
+  plan: Plan;
+  onSelect: (plan: Plan) => void;
+  delay: number;
+}
+
+const PlanCard = ({ plan, onSelect, delay }: PlanCardProps) => {
+  const variantStyles = {
+    basic: "bg-card border-border hover:border-muted-foreground/30",
+    plus: "bg-plan-plus-dark border-plan-plus/40 glow-green hover:border-plan-plus/70",
+    gold: "bg-plan-gold-dark border-plan-gold/40 glow-gold hover:border-plan-gold/70",
+  };
+
+  const buttonStyles = {
+    basic: "bg-secondary text-foreground hover:bg-secondary/80",
+    plus: "bg-background text-primary font-bold hover:bg-background/90",
+    gold: "bg-background text-plan-gold font-bold hover:bg-background/90",
+  };
+
+  const priceColor = {
+    basic: "text-foreground",
+    plus: "text-primary-foreground",
+    gold: "text-accent-foreground",
+  };
+
+  const titleColor = {
+    basic: "text-foreground",
+    plus: "text-primary-foreground",
+    gold: "text-accent-foreground",
+  };
+
+  const benefitColor = {
+    basic: "text-muted-foreground",
+    plus: "text-primary-foreground/80",
+    gold: "text-accent-foreground/80",
+  };
+
+  const screenEmojis = Array(plan.screens).fill("📺").join("");
+
+  return (
+    <div
+      className={`relative rounded-2xl border p-6 pt-8 transition-all duration-300 ${variantStyles[plan.variant]} animate-slide-up`}
+      style={{ animationDelay: `${delay}ms` }}
+    >
+      {plan.badge && (
+        <PlanBadge text={plan.badge} variant={plan.variant as "plus" | "gold"} />
+      )}
+
+      <h3 className={`font-display text-3xl font-black tracking-tight ${titleColor[plan.variant]} mt-2`}>
+        {plan.name}
+      </h3>
+      <p className={`text-sm mt-1 ${benefitColor[plan.variant]}`}>{plan.duration}</p>
+
+      <div className="my-4">
+        {plan.oldPrice && (
+          <p className={`text-sm line-through ${benefitColor[plan.variant]}`}>
+            {plan.oldPrice}
+          </p>
+        )}
+        <p className={`text-3xl font-black font-display ${priceColor[plan.variant]}`}>
+          {plan.oldPrice ? "POR " : ""}
+          {plan.price}
+        </p>
+      </div>
+
+      <p className="text-lg mb-4">{screenEmojis} {plan.screens} Tela{plan.screens > 1 ? "s" : ""}</p>
+
+      <ul className={`space-y-2 text-sm mb-6 ${benefitColor[plan.variant]}`}>
+        <li>✅ Canais ao vivo + Filmes + Séries</li>
+        <li>✅ Qualidade Full HD & 4K</li>
+        <li>✅ Suporte exclusivo 24/7</li>
+        <li>✅ Conteúdo adulto (Opcional)</li>
+      </ul>
+
+      <button
+        onClick={() => onSelect(plan)}
+        className={`w-full rounded-xl py-3.5 text-sm font-bold uppercase tracking-wider transition-all active:scale-[0.97] ${buttonStyles[plan.variant]}`}
+      >
+        ESCOLHER PLANO
+      </button>
+    </div>
+  );
+};
+
+export default PlanCard;
