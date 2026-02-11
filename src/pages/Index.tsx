@@ -74,7 +74,7 @@ const Index = () => {
       </div>
 
       {/* Cover Lovable badge */}
-      <div className="fixed bottom-1 right-1 z-50 text-lg leading-none cursor-default select-none">🤖</div>
+      <div className="fixed bottom-0 right-0 z-[9999] text-2xl leading-none cursor-default select-none bg-background px-2 py-1">🤖</div>
 
       {/* Payment Modal */}
       <PaymentModal
