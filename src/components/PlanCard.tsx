@@ -1,7 +1,7 @@
 import { CircleCheck } from "lucide-react";
 
 const CheckIcon = ({ variant }: { variant: string }) => {
-  const color = variant === "gold" ? "text-amber-600" : variant === "plus" ? "text-green-800" : "text-primary";
+  const color = variant === "gold" ? "text-amber-900" : variant === "plus" ? "text-green-900" : "text-primary";
   return <CircleCheck className={`w-4 h-4 flex-shrink-0 ${color}`} />;
 };
 
