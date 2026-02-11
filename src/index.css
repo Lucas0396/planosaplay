@@ -86,3 +86,34 @@
     -webkit-text-fill-color: transparent;
   }
 }
+
+/* Robot overlay on Lovable badge */
+a[href*="lovable.dev"],
+[class*="lovable"],
+div:has(> a[href*="lovable.dev"]) {
+  position: fixed !important;
+  bottom: 12px !important;
+  left: 12px !important;
+  right: auto !important;
+  top: auto !important;
+  z-index: 9999 !important;
+  font-size: 0 !important;
+  color: transparent !important;
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+a[href*="lovable.dev"] *,
+div:has(> a[href*="lovable.dev"]) img,
+div:has(> a[href*="lovable.dev"]) svg {
+  display: none !important;
+}
+a[href*="lovable.dev"]::after,
+div:has(> a[href*="lovable.dev"])::after {
+  content: "🤖";
+  font-size: 28px;
+  display: block;
+  cursor: pointer;
+}
