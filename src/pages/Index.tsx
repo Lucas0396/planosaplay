@@ -1,6 +1,10 @@
 import { useState } from "react";
 import PlanCard, { Plan } from "@/components/PlanCard";
 import PaymentModal from "@/components/PaymentModal";
+import iptvLogo from "@/assets/iptv-logo.jpg";
+import qrBasico from "@/assets/qr-basico.jpg";
+import qrPlus from "@/assets/qr-plus.jpg";
+import qrGold from "@/assets/qr-gold.jpg";
 
 const PLANS: Plan[] = [
   {
@@ -10,8 +14,8 @@ const PLANS: Plan[] = [
     price: "R$ 25,00",
     screens: 1,
     variant: "basic",
-    pixCode: "00020126580014br.gov.bcb.pix0136CHAVE-PIX-BASICO-EXEMPLO520400005303986540525.005802BR5913IPTV SERVICE6008SAOPAULO62070503***6304ABCD",
-    qrCodeUrl: "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=PIXBASICO25&color=000000&bgcolor=FFFFFF",
+    pixCode: "00020126330014br.gov.bcb.pix011140487490304520400005303986540525.005802BR5914EDMILSON SILVA6009SAO PAULO62070503***6304E5ED",
+    qrCodeUrl: qrBasico,
   },
   {
     id: "plus",
@@ -22,8 +26,8 @@ const PLANS: Plan[] = [
     screens: 2,
     variant: "plus",
     badge: "MELHOR PLANO",
-    pixCode: "00020126580014br.gov.bcb.pix0136CHAVE-PIX-PLUS-EXEMPLO520400005303986540598.005802BR5913IPTV SERVICE6008SAOPAULO62070503***6304EFGH",
-    qrCodeUrl: "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=PIXPLUS98&color=000000&bgcolor=FFFFFF",
+    pixCode: "00020126330014br.gov.bcb.pix011140487490304520400005303986540598.005802BR5914EDMILSON SILVA6009SAO PAULO62070503***630492CF",
+    qrCodeUrl: qrPlus,
   },
   {
     id: "gold",
@@ -34,8 +38,8 @@ const PLANS: Plan[] = [
     screens: 3,
     variant: "gold",
     badge: "MAIS VENDIDO",
-    pixCode: "00020126580014br.gov.bcb.pix0136CHAVE-PIX-GOLD-EXEMPLO5204000053039865405119.005802BR5913IPTV SERVICE6008SAOPAULO62070503***6304IJKL",
-    qrCodeUrl: "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=PIXGOLD119&color=000000&bgcolor=FFFFFF",
+    pixCode: "00020126330014br.gov.bcb.pix0111404874903045204000053039865406119.005802BR5914EDMILSON SILVA6009SAO PAULO62070503***63042C49",
+    qrCodeUrl: qrGold,
   },
 ];
 
@@ -47,8 +51,9 @@ const Index = () => {
       <div className="mx-auto max-w-4xl">
         {/* Header */}
         <div className="text-center mb-10 animate-slide-up">
-          <h1 className="font-display text-4xl sm:text-5xl font-black text-foreground tracking-tight">
-            Escolha seu plano
+          <img src={iptvLogo} alt="IPTV" className="mx-auto w-20 h-20 rounded-xl mb-4" />
+          <h1 className="font-display text-2xl sm:text-3xl font-black text-foreground tracking-tight">
+            Escolha seu plano IPTV
           </h1>
           <p className="mt-3 text-muted-foreground text-base sm:text-lg">
             Canais ao vivo, filmes e séries em Full HD e 4K.

@@ -48,20 +48,20 @@ const PlanCard = ({ plan, onSelect, delay }: PlanCardProps) => {
 
   const priceColor = {
     basic: "text-foreground",
-    plus: "text-primary-foreground",
-    gold: "text-accent-foreground",
+    plus: "text-gray-900",
+    gold: "text-gray-900",
   };
 
   const titleColor = {
     basic: "text-foreground",
-    plus: "text-primary-foreground",
-    gold: "text-accent-foreground",
+    plus: "text-gray-900",
+    gold: "text-gray-900",
   };
 
   const benefitColor = {
     basic: "text-muted-foreground",
-    plus: "text-primary-foreground/80",
-    gold: "text-accent-foreground/80",
+    plus: "text-gray-800",
+    gold: "text-gray-800",
   };
 
   const screenEmojis = Array(plan.screens).fill("📺").join("");
@@ -75,24 +75,23 @@ const PlanCard = ({ plan, onSelect, delay }: PlanCardProps) => {
         <PlanBadge text={plan.badge} variant={plan.variant as "plus" | "gold"} />
       )}
 
-      <h3 className={`font-display text-3xl font-black tracking-tight ${titleColor[plan.variant]} mt-2`}>
+      <h3 className={`font-display text-xl font-black tracking-tight ${titleColor[plan.variant]} mt-2 text-center`}>
         {plan.name}
       </h3>
-      <p className={`text-sm mt-1 ${benefitColor[plan.variant]}`}>{plan.duration}</p>
+      <p className={`text-sm mt-1 ${benefitColor[plan.variant]} text-center`}>{plan.duration}</p>
 
-      <div className="my-4">
+      <div className="my-4 text-center">
         {plan.oldPrice && (
           <p className={`text-sm line-through ${benefitColor[plan.variant]}`}>
             {plan.oldPrice}
           </p>
         )}
         <p className={`text-3xl font-black font-display ${priceColor[plan.variant]}`}>
-          {plan.oldPrice ? "POR " : ""}
-          {plan.price}
+          {plan.oldPrice ? <><span className="text-lg font-bold">POR </span>{plan.price}</> : plan.price}
         </p>
       </div>
 
-      <p className="text-lg mb-4">{screenEmojis} {plan.screens} Tela{plan.screens > 1 ? "s" : ""}</p>
+      <p className={`text-lg mb-4 text-center ${plan.variant !== "basic" ? "text-gray-900" : ""}`}>{screenEmojis} {plan.screens} Tela{plan.screens > 1 ? "s" : ""}</p>
 
       <ul className={`space-y-2 text-sm mb-6 ${benefitColor[plan.variant]}`}>
         <li>✅ Canais ao vivo + Filmes + Séries</li>
