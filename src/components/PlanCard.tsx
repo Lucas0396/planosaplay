@@ -76,7 +76,7 @@ const PlanCard = ({ plan, onSelect, delay }: PlanCardProps) => {
 
   return (
     <div
-      className={`relative rounded-2xl border p-6 pt-8 transition-all duration-300 ${variantStyles[plan.variant]} animate-slide-up ${plan.variant === "gold" ? "animate-pulse-glow" : ""}`}
+      className={`relative rounded-2xl border p-6 pt-8 transition-all duration-300 ${variantStyles[plan.variant]} ${plan.variant === "gold" ? "card-pulse-gold" : plan.variant === "plus" ? "card-pulse-plus" : "animate-slide-up"}`}
       style={{ animationDelay: `${delay}ms` }}
     >
       {plan.badge && (
@@ -86,7 +86,7 @@ const PlanCard = ({ plan, onSelect, delay }: PlanCardProps) => {
       <h3 className={`font-display text-xl font-black tracking-tight ${titleColor[plan.variant]} mt-2 text-center`}>
         {plan.name}
       </h3>
-      <p className={`text-sm mt-1 ${benefitColor[plan.variant]} ${boldClass} text-center`}>{plan.duration}</p>
+      <p className={`mt-1 ${benefitColor[plan.variant]} text-center ${plan.variant !== "basic" ? "text-base font-extrabold" : "text-sm"}`}>{plan.duration}</p>
 
       <div className="my-4 text-center">
         {plan.oldPrice && (
@@ -109,7 +109,7 @@ const PlanCard = ({ plan, onSelect, delay }: PlanCardProps) => {
 
       <button
         onClick={() => onSelect(plan)}
-        className={`w-full rounded-xl py-3.5 text-sm font-bold uppercase tracking-wider transition-all active:scale-[0.97] ${buttonStyles[plan.variant]}`}
+        className={`w-full rounded-xl py-3.5 text-sm font-bold uppercase tracking-wider transition-all active:scale-[0.97] ${buttonStyles[plan.variant]} ${plan.variant === "plus" ? "btn-pulse-green" : plan.variant === "gold" ? "btn-pulse-gold" : ""}`}
       >
         ESCOLHER PLANO
       </button>

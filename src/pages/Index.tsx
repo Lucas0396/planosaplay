@@ -1,7 +1,8 @@
 import { useState } from "react";
 import PlanCard, { Plan } from "@/components/PlanCard";
 import PaymentModal from "@/components/PaymentModal";
-import iptvLogo from "@/assets/iptv-logo.jpg";
+import aplayLogo from "@/assets/aplay-logo.png.asset.json";
+import PurchaseNotifications from "@/components/PurchaseNotifications";
 import qrBasico from "@/assets/qr-basico.jpg";
 import qrPlus from "@/assets/qr-plus.jpg";
 import qrGold from "@/assets/qr-gold.jpg";
@@ -12,7 +13,7 @@ const PLANS: Plan[] = [
     name: "BÁSICO",
     duration: "1 mês",
     price: "R$ 25,00",
-    screens: 1,
+    screens: 2,
     variant: "basic",
     pixCode: "00020126330014br.gov.bcb.pix011140487490304520400005303986540525.005802BR5914EDMILSON SILVA6009SAO PAULO62070503***6304E5ED",
     qrCodeUrl: qrBasico,
@@ -21,8 +22,8 @@ const PLANS: Plan[] = [
     id: "plus",
     name: "PLUS",
     duration: "3 meses",
-    price: "R$ 98,00",
-    oldPrice: "R$ 119,00",
+    price: "R$ 65,00",
+    oldPrice: "R$ 75,00",
     screens: 2,
     variant: "plus",
     badge: "MELHOR PLANO",
@@ -31,11 +32,11 @@ const PLANS: Plan[] = [
   },
   {
     id: "gold",
-    name: "FAMÍLIA",
-    duration: "3 meses",
-    price: "R$ 119,00",
-    oldPrice: "R$ 141,00",
-    screens: 3,
+    name: "PREMIUM",
+    duration: "6 meses",
+    price: "R$ 120,00",
+    oldPrice: "R$ 150,00",
+    screens: 2,
     variant: "gold",
     badge: "MAIS VENDIDO",
     pixCode: "00020126330014br.gov.bcb.pix0111404874903045204000053039865406119.005802BR5914EDMILSON SILVA6009SAO PAULO62070503***63042C49",
@@ -51,9 +52,9 @@ const Index = () => {
       <div className="mx-auto max-w-4xl">
         {/* Header */}
         <div className="text-center mb-10 animate-slide-up">
-          <img src={iptvLogo} alt="IPTV" className="mx-auto w-20 h-20 rounded-xl mb-4" />
+          <img src={aplayLogo.url} alt="APLAY" className="mx-auto h-20 w-auto mb-4" />
           <h1 className="font-display text-2xl sm:text-3xl font-black text-foreground tracking-tight">
-            Escolha seu plano IPTV
+            Escolha seu plano APLAY
           </h1>
           <p className="mt-3 text-muted-foreground text-base sm:text-lg">
             Canais ao vivo, filmes e séries em Full HD e 4K.
@@ -74,6 +75,8 @@ const Index = () => {
       </div>
 
 
+
+      <PurchaseNotifications />
 
       {/* Payment Modal */}
       <PaymentModal
