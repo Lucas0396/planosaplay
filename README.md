@@ -1,73 +1,89 @@
-# Welcome to your Lovable project
+# Pix Stream Connect
 
-## Project info
+Crie uma plataforma web responsiva, moderna e visualmente impactante para venda de planos via Pix de um aplicativo de IPTV.
+Objetivo: Permitir que clientes vindos do WhatsApp escolham um plano, visualizem o QR Code Pix e realizem o pagamento de forma simples e profissional
+Design: Layout moderno, forte e chamativ
+Fundo escuro para destacar os card
+Totalmente adaptado para celula
+Título no topo: “Escolha seu plano
+Subtítulo: “Canais ao vivo, filmes e séries em Full HD e 4K.
+PLANO 1 – BÁSIC
+Card com cor padrão escura
+Título: BÁSIC
+Duração: 1 mê
+Valor: R$ 25,0
+📺 1 Tel
+Benefícios: ✅ Canais ao vivo + Filmes + Série
+✅ Qualidade Full HD & 4
+✅ Suporte exclusivo 24/
+✅ Conteúdo adulto (Opcional
+Botão: ESCOLHER PLAN
+PLANO 2 – PLU
+Card inteiro na cor verde
+No topo do card inserir uma faixa com
+Fundo pret
+Texto em letras maiúsculas: MELHOR PLAN
+Título: PLU
+Duração: 3 mese
+Preço antigo riscado: R$ 119,0
+Preço promocional em destaque: POR R$ 98,0
+📺📺 2 Tela
+Benefícios: ✅ Canais ao vivo + Filmes + Série
+✅ Qualidade Full HD & 4
+✅ Suporte exclusivo 24/
+✅ Conteúdo adulto (Opcional
+Botão: ESCOLHER PLAN
+PLANO 3 – GOL
+Card inteiro na cor amarela
+No topo do card inserir faixa com
+Fundo pret
+Texto em letras maiúsculas na cor amarela: MAIS VENDID
+Título: GOL
+Duração: 3 mese
+Preço antigo riscado: R$ 141,0
+Preço promocional: POR R$ 119,0
+📺📺📺 3 Tela
+Benefícios: ✅ Canais ao vivo + Filmes + Série
+✅ Qualidade Full HD & 4
+✅ Suporte exclusivo 24/
+✅ Conteúdo adulto (Opcional
+Botão: ESCOLHER PLAN
+Tela de pagamento (igual ao sistema anterior)
+Ao clicar em ESCOLHER PLANO
+Exibir: Nome do plano
+Duração 
+Valor promociona
+QR Code Pix correspondent
+Botão “Copiar código Pix
+Timer regressivo visual de 10 minuto
+Mensagem abaixo
+“Após realizar o pagamento, envie o comprovante no WhatsApp para liberar seu acesso.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+Observações técnicas
+QR Code fixo por plan
+Sem integração bancária rea
+Timer apenas visua
+Foco total na experiência mobile
 
-## How can I edit this code?
+This project was built with [Lovable](https://lovable.dev).
 
-There are several ways of editing your application.
+**Live app**: https://planosaplay.lovable.app
 
-**Use Lovable**
+## Build with Lovable
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/3e4eae0a-9291-4cb3-8d97-4d086ad6aa0e).
 
-Changes made via Lovable will be committed automatically to this repo.
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
-**Use your preferred IDE**
+## Development
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
+git clone <this-repository-url>
+cd <repository-name>
 npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
 npm run dev
 ```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
